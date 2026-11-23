@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026/10/06 14:11",
+ "updatedAt": "2026/11/23 18:20",
  "lessons": [
   {
    "teacher": "徐敏嘉",
@@ -1046,6 +1046,24 @@
    "debRoom": "培力班"
   },
   {
+   "teacher": "曾吉鴻",
+   "cls": "三甲",
+   "date": "2026-11-25",
+   "period": "第四節",
+   "room": "三甲",
+   "subject": "自然",
+   "unit": "有趣的空氣",
+   "lesson": "空氣可以被壓縮",
+   "o1": "吳瑞芳",
+   "o2": "蔡一男",
+   "o3": "",
+   "o4": "",
+   "prepTime": "",
+   "prepRoom": "",
+   "debTime": "",
+   "debRoom": ""
+  },
+  {
    "teacher": "賴欣婕",
    "cls": "四辛",
    "date": "2026-11-26",
@@ -1098,24 +1116,6 @@
    "prepRoom": "六戊教室",
    "debTime": "12/1 12:40",
    "debRoom": "六戊教室"
-  },
-  {
-   "teacher": "曾吉鴻",
-   "cls": "三甲",
-   "date": "2026-12-02",
-   "period": "第四節",
-   "room": "三甲教室",
-   "subject": "自然",
-   "unit": "奇妙的空氣",
-   "lesson": "空氣的特性",
-   "o1": "蔡一男",
-   "o2": "吳瑞芳",
-   "o3": "",
-   "o4": "",
-   "prepTime": "",
-   "prepRoom": "",
-   "debTime": "",
-   "debRoom": ""
   },
   {
    "teacher": "蔡一男",
