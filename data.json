@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026/11/23 18:20",
+ "updatedAt": "2026/12/10 15:42",
  "lessons": [
   {
    "teacher": "徐敏嘉",
@@ -812,24 +812,6 @@
    "debRoom": ""
   },
   {
-   "teacher": "鍾裕發",
-   "cls": "六乙",
-   "date": "2026-10-16",
-   "period": "第七節",
-   "room": "大操場",
-   "subject": "體育",
-   "unit": "徑賽",
-   "lesson": "大隊接力",
-   "o1": "徐國森",
-   "o2": "陳心啟",
-   "o3": "",
-   "o4": "",
-   "prepTime": "",
-   "prepRoom": "",
-   "debTime": "",
-   "debRoom": ""
-  },
-  {
    "teacher": "游雅筑",
    "cls": "培力班C",
    "date": "2026-10-16",
@@ -1206,6 +1188,24 @@
    "prepRoom": "培力班C",
    "debTime": "2026/12/12 第二節",
    "debRoom": "培力班C"
+  },
+  {
+   "teacher": "鍾裕發",
+   "cls": "六乙",
+   "date": "2026-12-18",
+   "period": "第七節",
+   "room": "大操場",
+   "subject": "體育",
+   "unit": "泳往擲前",
+   "lesson": "擲向天際",
+   "o1": "陳心啟",
+   "o2": "林雅欣",
+   "o3": "",
+   "o4": "",
+   "prepTime": "",
+   "prepRoom": "",
+   "debTime": "",
+   "debRoom": ""
   },
   {
    "teacher": "饒瑋婷",
