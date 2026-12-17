@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>115 學年度公開備觀議課｜苗栗縣后庄國小</title>
+<title>公開備觀議課｜苗栗縣后庄國小</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -29,6 +29,9 @@ button,input,select{font:inherit;color:inherit}
 .board{background:radial-gradient(circle at 88% -10%,#FFF6C2 0,#FFE572 22%,rgba(255,229,114,0) 46%),linear-gradient(180deg,#FFDF5E 0%,#FFC93C 100%);color:var(--sun-ink);padding:36px 0 26px;position:relative;overflow:hidden}
 .board::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:linear-gradient(90deg,#3BAA5C 0 25%,#1C78C0 25% 50%,#F28C18 50% 75%,#E5484D 75% 100%)}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.school-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 2px}
+.year-pick{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#7A5F08}
+.year-pick select{height:30px;border:1px solid rgba(58,46,5,.35);background:rgba(255,255,255,.6);border-radius:15px;padding:0 10px;font-size:14px;color:var(--sun-ink)}
 .school{font-size:15px;color:#7A5F08;margin:0 0 2px}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.6vw,48px);line-height:1.2;margin:0;letter-spacing:.02em}
 .summary{margin:10px 0 0;color:#6B5410;font-size:15px}
@@ -188,8 +191,8 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
   <div class="wrap">
     <div class="head">
       <div>
-        <p class="school">苗栗縣后庄國民小學</p>
-        <h1>115 學年度公開備觀議課</h1>
+        <div class="school-row"><p class="school">苗栗縣后庄國民小學</p><label class="year-pick" id="yearPick" hidden>切換學年度<select id="yearSel" aria-label="切換學年度"></select></label></div>
+        <h1><span id="yearTitle"></span> 學年度公開備觀議課</h1>
         <p class="summary" id="summary"></p>
       </div>
       <div class="head-right">
@@ -229,19 +232,19 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 <main class="wrap">
   <div class="list-view" id="listView"></div>
   <div class="table-view" id="tableView" hidden>
-    <div class="print-title"><h2>苗栗縣后庄國民小學 115 學年度公開備觀議課一覽表</h2><p id="printDate"></p></div>
+    <div class="print-title"><h2>苗栗縣后庄國民小學 <span id="printYear"></span> 學年度公開備觀議課一覽表</h2><p id="printDate"></p></div>
     <p class="table-note" id="tableNote"></p>
     <div class="tscroll"><table id="tbl"></table></div>
   </div>
 </main>
 
 <footer>
-  <div class="wrap" id="footnote">資料來源：115 學年度公開備觀議課登記表。場次如有異動，請重新填寫登記表，本頁會以最新一次填寫為準。</div>
+  <div class="wrap" id="footnote">資料來源：公開備觀議課登記表。場次如有異動，請重新填寫登記表，本頁會以最新一次填寫為準。</div>
 </footer>
 
 <script>
-/* 資料由 Google 試算表的 Apps Script 自動更新到同一個網站的 data.json */
-const DATA_URL = "data.json";
+/* 資料由 Google 試算表的 Apps Script 自動更新：years.json 是學年度清單，data-學年度.json 是各學年度資料 */
+let YEAR = "";
 
 /* ---------- 資料整理 ---------- */
 const CN = "一二三四五六七八九";
@@ -310,9 +313,13 @@ const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&
 async function load(){
   let raw;
   try{
-    const res = await fetch(DATA_URL + "?t=" + Date.now(), {cache:"no-store"});
-    if(!res.ok) throw new Error(res.status);
-    raw = await res.json();
+    const get = async u => { const r = await fetch(u + "?t=" + Date.now(), {cache:"no-store"}); if(!r.ok) throw new Error(r.status); return r.json(); };
+    let years = [];
+    try{ years = await get("years.json"); }catch(e){ years = []; }
+    if(!years.length) years = ["115"];
+    YEAR = years.includes(params.get("y")) ? params.get("y") : years[0];
+    setupYears(years);
+    raw = await get(`data-${YEAR}.json`);
   }catch(e){
     $("#listView").innerHTML = '<p class="empty-state">目前無法讀取公開課資料，請稍後重新整理頁面。</p>'; return;
   }
@@ -324,9 +331,18 @@ async function load(){
   initChrome(); render();
 }
 
+function setupYears(years){
+  $("#yearTitle").textContent = YEAR; $("#printYear").textContent = YEAR;
+  document.title = `${YEAR} 學年度公開備觀議課｜苗栗縣后庄國小`;
+  if(years.length > 1){
+    $("#yearPick").hidden = false;
+    $("#yearSel").innerHTML = years.map(y=>`<option value="${esc(y)}" ${y===YEAR?"selected":""}>${esc(y)} 學年度</option>`).join("");
+    $("#yearSel").onchange = e=>{ const u = new URL(location.href); u.searchParams.set("y", e.target.value); location.href = u.toString(); };
+  }
+}
 function initChrome(){
   const done = ALL.filter(r=>r.dkey<TKEY).length, today = ALL.filter(r=>r.dkey===TKEY).length;
-  $("#summary").innerHTML = `本學年共 <b>${ALL.length}</b> 場公開課，已完成 <b>${done}</b> 場，還有 <b>${ALL.length-done}</b> 場。`;
+  $("#summary").innerHTML = `${YEAR} 學年度共 <b>${ALL.length}</b> 場公開課，已完成 <b>${done}</b> 場，還有 <b>${ALL.length-done}</b> 場。`;
   $("#todayStamp").innerHTML = `<small>今天</small><span>${TODAY.getMonth()+1} 月 ${TODAY.getDate()} 日（${WD[TODAY.getDay()]}）</span>`;
   $("#printDate").textContent = `產出日期：${TODAY.getFullYear()-1911} 年 ${TODAY.getMonth()+1} 月 ${TODAY.getDate()} 日`;
 
@@ -473,7 +489,7 @@ function downloadXlsx(){
   const ws = XLSX.utils.aoa_to_sheet(aoa);
   ws["!cols"] = [10,5,7,9,9,14,18,22,14,22,18,12,18,12].map(w=>({wch:w*1.6}));
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "公開備觀議課");
-  XLSX.writeFile(wb, `后庄國小115學年度公開備觀議課一覽表_${key(TODAY).replace(/-/g,"")}.xlsx`);
+  XLSX.writeFile(wb, `后庄國小${YEAR}學年度公開備觀議課一覽表_${key(TODAY).replace(/-/g,"")}.xlsx`);
 }
 
 load();
